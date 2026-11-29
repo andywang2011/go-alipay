@@ -1,0 +1,15 @@
+---
+description: go-alipay 库修改约定（OpenAPI、RSA2 验签、可注入 HTTP）
+globs:
+  - "go-alipay/**/*"
+---
+
+# go-alipay
+
+事实源 [CLAUDE.md](../../CLAUDE.md)；通用规范 [docs/GO_LIBS.md](../../../docs/GO_LIBS.md)。
+
+- 入口 `NewClient(cfg) (API, error)`；OAuth、证书、本地商品、订阅消息、发票、二维码等见 `API`。
+- 依赖 go-httplib；测试钩子 `httpDo`；生产每进程单 client 复用。
+- 约束：Config 注入、无 viper/env/Fatal/单例、仅 RSA2、`VerifySign` 时缺 sign 拒绝。
+- 验签/重试/网关语义变更 → CHANGELOG + 提醒打 tag。
+- 测试 httptest + crypto_test；密钥勿进日志。
