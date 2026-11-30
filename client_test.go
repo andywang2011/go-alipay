@@ -261,7 +261,13 @@ func TestClient_VerifySignDisabledAllowsMissingSign(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	c := testClient(t)
+	cfg := testConfig()
+	cfg.VerifySign = false // explicit opt-out for this test only
+	api, err := NewClient(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := api.(*Client)
 	c.gateway = srv.URL
 	if _, err := c.SystemOauthToken(context.Background(), &OauthTokenReq{Code: "x"}); err != nil {
 		t.Fatal(err)

@@ -36,6 +36,8 @@ func initTestConfig() {
 		testCfgData.PrivateKey = stripPEM(privPEM)
 		testCfgData.PublicKey = stripPEM(pubPEM)
 		testCfgData.AesKey = base64.StdEncoding.EncodeToString([]byte("1234567890123456"))
+		// Most unit tests mock unsigned gateway bodies; enable VerifySign only in dedicated tests.
+		testCfgData.VerifySign = false
 	})
 }
 

@@ -42,11 +42,14 @@ type Config struct {
 }
 
 // DefaultConfig returns defaults for tests and local development.
+// VerifySign is enabled by default so production misconfiguration cannot
+// silently accept unsigned / tampered gateway responses.
 func DefaultConfig() Config {
 	return Config{
-		Gateway:  GatewayURL,
-		SignType: SignTypeRSA2,
-		Timeout:  5 * time.Second,
+		Gateway:    GatewayURL,
+		SignType:   SignTypeRSA2,
+		Timeout:    5 * time.Second,
+		VerifySign: true,
 	}
 }
 

@@ -29,6 +29,9 @@ func TestDefaultConfig(t *testing.T) {
 	if cfg.Gateway == "" || cfg.SignType == "" || cfg.Timeout <= 0 {
 		t.Fatal(cfg)
 	}
+	if !cfg.VerifySign {
+		t.Fatal("VerifySign must default to true")
+	}
 }
 
 func TestNewAlipayAPI_InvalidConfig(t *testing.T) {

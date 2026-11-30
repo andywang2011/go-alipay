@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-30
+
+
+### Security / Breaking
+
+- `DefaultConfig().VerifySign` is now `true` so unsigned gateway responses are rejected unless explicitly disabled.
+
+
 ## [0.2.1] - 2026-11-29
 
 ### Added
